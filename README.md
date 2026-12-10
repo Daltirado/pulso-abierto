@@ -136,7 +136,7 @@ La aplicación consulta Bitcoin, Ethereum y Solana.
 
 **Repositorio GitHub:** https://github.com/Daltirado/pulso-abierto
 
-**Plataforma de despliegue:** Vercel
+**URL de producción:** https://pulso-abierto-seven-beige.vercel.app/
 
 **URL de producción:** Pendiente de despliegue.
 
@@ -145,13 +145,15 @@ La aplicación consulta Bitcoin, Ethereum y Solana.
 - Pruebas automatizadas: 19 aprobadas.
 - Build de producción: exitoso.
 - ESLint: ejecutado sin errores.
-- Vista de desarrollo: comprobada.
-- Navegación y favoritos: comprobados.
-- Persistencia de favoritos: comprobada.
+- Consulta de precios mediante CoinGecko: comprobada en producción.
+- Navegación listado/detalle/regreso: comprobada.
+- Recarga directa de rutas internas: comprobada.
+- Favoritos y persistencia tras recargar: comprobados.
 - Formulario y validaciones: comprobados.
 - Diseño móvil y escritorio: comprobados.
-- Preview de producción: pendiente.
-- Despliegue en Vercel: pendiente.
+- Preview de producción: comprobado mediante npm run preview.
+- Despliegue en Vercel: exitoso.
+- Configuración de rutas SPA mediante vercel.json: comprobada.
 
 **Fecha de verificación:** 10 de diciembre de 2026.
 
