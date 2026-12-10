@@ -1,6 +1,6 @@
 ﻿# Pulso Abierto
 
-Aplicación web para consultar precios de criptomonedas utilizando la API pública de CoinGecko.
+Aplicación web desarrollada con React y TypeScript para consultar precios de criptomonedas mediante la API pública de CoinGecko.
 
 ## Tecnologías
 
@@ -8,7 +8,11 @@ Aplicación web para consultar precios de criptomonedas utilizando la API públi
 - TypeScript
 - Vite
 - React Router DOM
+- Zustand
 - Zod
+- Vitest
+- React Testing Library
+- ESLint
 - CSS
 - CoinGecko API
 
@@ -18,7 +22,7 @@ Aplicación web para consultar precios de criptomonedas utilizando la API públi
 - Cotizaciones en USD, CLP y EUR.
 - Búsqueda por nombre o símbolo.
 - Visualización de precios y variación porcentual en 24 horas.
-- Sistema de criptomonedas favoritas.
+- Sistema de criptomonedas favoritas con persistencia en localStorage.
 - Vista de detalle para cada criptomoneda.
 - Validación del formulario mediante Zod.
 - Manejo de estados de carga, resultados, ausencia de datos y errores.
@@ -30,15 +34,20 @@ Aplicación web para consultar precios de criptomonedas utilizando la API públi
 
 ```text
 src/
+├── assets/
 ├── components/
 │   ├── consultation/
 │   ├── crypto/
 │   └── ui/
 ├── hooks/
+│   └── __tests__/
 ├── pages/
 ├── schemas/
 ├── services/
-├── types/
+│   └── __tests__/
+├── store/
+│   └── __tests__/
+├── tests/
 ├── App.css
 ├── App.tsx
 ├── index.css
@@ -49,8 +58,18 @@ src/
 
 Requisitos: Node.js y npm.
 
-1. Clonar o descargar el repositorio.
-2. Abrir una terminal en la carpeta del proyecto.
+1. Clonar el repositorio:
+
+```bash
+git clone https://github.com/Daltirado/pulso-abierto.git
+```
+
+2. Ingresar a la carpeta:
+
+```bash
+cd pulso-abierto
+```
+
 3. Instalar las dependencias:
 
 ```bash
@@ -65,9 +84,15 @@ npm run dev
 
 Vite mostrará la dirección local para abrir la aplicación en el navegador.
 
-## Verificaciones
+## Pruebas y verificaciones
 
-Comprobar las reglas de ESLint:
+Ejecutar las pruebas automatizadas:
+
+```bash
+npm test
+```
+
+Ejecutar ESLint:
 
 ```bash
 npm run lint
@@ -85,6 +110,20 @@ Previsualizar la compilación:
 npm run preview
 ```
 
+## Mejora de mantenibilidad
+
+Se identificó una repetición de la lógica de limpieza de errores del formulario en los eventos de cambio de texto y moneda.
+
+Para mejorar el mantenimiento del código, se creó la función `clearErrors()`, centralizando dicha responsabilidad y reutilizándola en ambos eventos.
+
+La modificación se realizó en `ConsultationPage.tsx`, sin alterar el comportamiento de la aplicación.
+
+**Comprobaciones realizadas después del cambio:**
+
+- 19 pruebas automatizadas aprobadas.
+- Compilación de producción exitosa.
+- ESLint ejecutado sin errores.
+
 ## API externa
 
 Los datos de mercado se obtienen desde CoinGecko mediante su endpoint de mercados:
@@ -93,9 +132,32 @@ https://api.coingecko.com/api/v3/coins/markets
 
 La aplicación consulta Bitcoin, Ethereum y Solana.
 
+## Repositorio y despliegue
+
+**Repositorio GitHub:** https://github.com/Daltirado/pulso-abierto
+
+**Plataforma de despliegue:** Vercel
+
+**URL de producción:** Pendiente de despliegue.
+
+## Verificación final
+
+- Pruebas automatizadas: 19 aprobadas.
+- Build de producción: exitoso.
+- ESLint: ejecutado sin errores.
+- Vista de desarrollo: comprobada.
+- Navegación y favoritos: comprobados.
+- Persistencia de favoritos: comprobada.
+- Formulario y validaciones: comprobados.
+- Diseño móvil y escritorio: comprobados.
+- Preview de producción: pendiente.
+- Despliegue en Vercel: pendiente.
+
+**Fecha de verificación:** 10 de diciembre de 2026.
+
 ## Proyecto académico
 
 **Proyecto:** Pulso Abierto  
 **Asignatura:** Desarrollo Web  
-**Actividad:** API 2  
+**Actividad:** API 4
 **Estudiante:** Daleshka Tirado
